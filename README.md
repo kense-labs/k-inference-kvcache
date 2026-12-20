@@ -1,6 +1,6 @@
 # k-inference-kvcache
 
-K1734 · 注意力缓存管理 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1734 · 注意力缓存管理 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 PagedAttention 分页 KV-Cache 显存块预留器，按页粒度分配新令牌页并防止页池越界分配。
 
@@ -11,7 +11,7 @@ PagedAttention 分页 KV-Cache 显存块预留器，按页粒度分配新令牌�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import inference_kvcache;`：
 
 ```sh
-k add kense-labs/k-inference-kvcache --version "^0.1.0"
+k add kense-labs/k-inference-kvcache --version "^0.1.1"
 k lock
 k audit
 ```
