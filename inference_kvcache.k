@@ -1,7 +1,7 @@
 namespace inference_kvcache;
 
 import std;
-import .internal.core;
+import .internal.inference_kvcache_core;
 
 struct KvPool {
     total_pages: i64 = 8,
@@ -28,8 +28,8 @@ fn reserve_tokens(pool: KvPool&, add_tokens: i64) -> ReserveOut {
     if pool.total_pages < 1 || pool.page_size < 1 || pool.used_pages < 0 || pool.used_pages > pool.total_pages || add_tokens < 1 {
         return ReserveOut { ok: false, rc: 1, .. };
     }
-    let cur_pages = core::pages_for(pool.seq_tokens, pool.page_size);
-    let target_pages = core::pages_for(pool.seq_tokens + add_tokens, pool.page_size);
+    let cur_pages = inference_kvcache_core::pages_for(pool.seq_tokens, pool.page_size);
+    let target_pages = inference_kvcache_core::pages_for(pool.seq_tokens + add_tokens, pool.page_size);
     let need_pages = target_pages - cur_pages;
     let free_pages = pool.total_pages - pool.used_pages;
     if need_pages > free_pages {

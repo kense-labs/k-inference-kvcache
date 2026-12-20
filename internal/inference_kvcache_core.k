@@ -1,4 +1,4 @@
-namespace core;
+namespace inference_kvcache_core;
 
 import std;
 
