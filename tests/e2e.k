@@ -10,5 +10,10 @@ fn main() {
     let r3 = inference_kvcache::reserve_tokens(p, 1);
     assert(!r3.ok && r3.rc == 2);
     assert(inference_kvcache::kvcache_diagnostic(r3.rc) == "out of KV-cache pages");
+
+    let b1 = inference_kvcache::reserve_tokens(p, 0);
+    assert(!b1.ok && b1.rc == 1);
+    assert(inference_kvcache::kvcache_diagnostic(0) == "ok");
+    assert(inference_kvcache::kvcache_diagnostic(1) == "invalid kvcache pool or token request");
     print("E2E OK");
 }
