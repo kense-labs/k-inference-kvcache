@@ -18,13 +18,13 @@ struct ReserveOut {
     seq_tokens: i64  = 0,
 }
 
-fn kvcache_diagnostic(rc: i64) -> const u8[:] {
+inline fn kvcache_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid kvcache pool or token request"; }
     return "out of KV-cache pages";
 }
 
-fn reserve_tokens(pool: KvPool&, add_tokens: i64) -> ReserveOut {
+inline fn reserve_tokens(pool: KvPool&, add_tokens: i64) -> ReserveOut {
     if pool.total_pages < 1 || pool.page_size < 1 || pool.used_pages < 0 || pool.used_pages > pool.total_pages || add_tokens < 1 {
         return ReserveOut { ok: false, rc: 1, .. };
     }
